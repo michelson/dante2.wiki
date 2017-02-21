@@ -2,18 +2,18 @@
 
 just include source styles and customize at your will
 
+### simple integration
+```scss
+@import "dante" // this imports all dante styles;
+
+```
+
+
+### custom integration
 ```scss
 @charset "utf-8";
-
-@import "publisher/scaffold";
-@import "publisher/layout";
-
 $tooltip-items: 5;
 $debugger: false;
-
-
-@charset "utf-8";
-
 @import "dante/_variables";
 
 
@@ -25,11 +25,11 @@ $dante-font-family-sans:  "futura-pt", sans-serif; //$font-family-sans-serif ;  
 $dante-font-family-serif: "adobe-garamond-pro", "adobe-garamond-pro", Georgia, serif; //$font-family-serif; //'freight-text-pro', 'Merriweather', Georgia,Cambria, "Times New Roman", Times,serif;
 $dante-font-family-mono:  $dante-font-family-sans; //$font-family-monospace; //Menlo, Monaco, Consolas, "Courier New", "Courier", monospace;
 
+
 @import "dante/_utilities";
 @import "dante/_scaffold";
-////@import "dante/_fonts";
-@import "overwrites/_dante_fonts";
-//
+// @import "dante/_fonts";
+@import "overwrites/_dante_fonts"; // this file is the custom font, keep reading 
 @import "dante/_animations";
 @import "dante/_post";
 @import "dante/_icons";
@@ -42,12 +42,8 @@ $dante-font-family-mono:  $dante-font-family-sans; //$font-family-monospace; //M
 @import "dante/_needsorder";
 @import "dante/blame";
 @import "draft";
-//
+
 @import "dante/debug";
-
-//@import "dante";
-
-//@import "publisher/dante-editor";
 
 .postContent {
   font-size: 20px;
@@ -58,4 +54,28 @@ $dante-font-family-mono:  $dante-font-family-sans; //$font-family-monospace; //M
       margin-top: 34px !important;
   }
 }
+```
+
+## Font loader Dante icons
+```scss
+
+@mixin dante-font-face-override($font-family, $file-name, $font-weight: normal, $font-style: normal) {
+  @font-face {
+    font-family: '#{$font-family}';
+    src: url(asset-path('fonts/dante/#{$file-name}.eot'));
+    src: url(asset-path('fonts/dante/#{$file-name}.eot?#iefix')) format('embedded-opentype'),
+    url(asset-path('fonts/dante/#{$file-name}.woff')) format('woff'),
+    url(asset-path('fonts/dante/#{$file-name}.ttf')) format('truetype'),
+    url(asset-path('fonts/dante/#{$file-name}.svg##{$file-name}')) format('svg');
+    font-weight: $font-weight;
+    font-style: $font-style;
+  }
+}
+
+@include dante-font-face-override(dante, fontello);
+@include dante-font-face-override(dante-tooltip, dante);
+
+//@import url('//fonts.googleapis.com/css?family=Merriweather:400,700,400italic,700italic|Open+Sans:400,300,800');
+
+
 ```
