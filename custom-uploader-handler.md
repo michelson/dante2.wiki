@@ -1,4 +1,4 @@
-This is an example on how you can customize uploader, amazing right ? kudos to @marekolszewski for his contribution.
+This is an example on how you can customize uploader (available from version 0.3.5), amazing right ? kudos to @marekolszewski for his contribution.
 
 ```js
 import { Dante } from 'Dante2/dist/Dante2.js'
