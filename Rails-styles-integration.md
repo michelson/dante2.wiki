@@ -1,3 +1,5 @@
+### ONLY FOR Dante 0.4 . this procedure is not needed in 0.5.x
+
 ### custom setup:
 
 just include source styles and customize at your will
